@@ -114,6 +114,10 @@ sudo modprobe -r v4l2loopback
 | `ffmpeg exited immediately` | Another app has the webcam, or the loopback node is missing |
 | Crop looks soft | Turn **4K source** on so the crop is a downsample, not an upscale |
 
+## Changelog
+
+- **1.0.1** — Fixed FFmpeg 9.1+ compatibility by removing `-thread_queue_size` from input flags (output-only in FFmpeg 9.1).
+
 ## License
 
 [MIT](LICENSE) © 2026 Martin Lund

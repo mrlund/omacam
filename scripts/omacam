@@ -359,8 +359,8 @@ cmd_start() {
   fps=$(cfg_get "$cfg" framerate)
   mode4k=$(cfg_get "$cfg" mode4k)
 
-  # 8 queued packets is plenty at 30fps; 1024 held hundreds of MB of 4K frames.
-  local input_flags=(-f v4l2 -thread_queue_size 8)
+  # Do not pass -thread_queue_size on inputs; FFmpeg 9.1+ rejects it as output-only.
+  local input_flags=(-f v4l2)
   if [[ $mode4k == True || $mode4k == true ]]; then
     input_flags+=(-input_format mjpeg)
     v4l2-ctl -d "$input" --set-fmt-video=width="$base_w",height="$base_h",pixelformat=MJPG >/dev/null 2>&1 || true
@@ -462,7 +462,7 @@ cmd_probe_decoder() {
   set +e
   timeout --kill-after=1s 3s ffmpeg -hide_banner -nostdin -an -loglevel error \
     -hwaccel cuda -hwaccel_output_format cuda -c:v mjpeg_cuvid \
-    -f v4l2 -thread_queue_size 4 -input_format mjpeg \
+    -f v4l2 -input_format mjpeg \
     -video_size "${base_w}x${base_h}" -i "$input" \
     -frames:v 2 -f null - </dev/null >"$log" 2>&1
   local rc=$?
@@ -528,7 +528,7 @@ PY
   local mode4k
   mode4k=$(cfg_get "$cfg" mode4k)
 
-  local input_flags=(-f v4l2 -thread_queue_size 8)
+  local input_flags=(-f v4l2)
   if [[ $mode4k == True || $mode4k == true ]]; then
     input_flags+=(-input_format mjpeg)
   fi

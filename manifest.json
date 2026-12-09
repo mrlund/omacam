@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "mrlund.omacam",
   "name": "Omacam",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Martin Lund",
   "license": "MIT",
   "description": "Crop a 4K webcam into a sharp 1080p virtual camera, with a visual framer and a bar toggle.",
